@@ -9,5 +9,10 @@ venv/
 __pycache__/
 *.pyc
 .pytest_cache/
+build/
+dist/
+*.egg-info/
 .DS_Store
 Thumbs.db
+demo_loop.dxf
+demo_loop.json

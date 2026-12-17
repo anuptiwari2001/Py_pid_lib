@@ -1,13 +1,37 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pid-isa"
+name = "pidkit-isa"
 version = "0.1.0"
-description = "pid-isa: standard-specific P&ID parsing on top of pid-core"
+description = "ISA-5.1 / ISA-5.3 standard-specific P&ID parsing on top of pidkit-core"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Anupam Tiwari", email = "anupamt980@gmail.com" }]
 requires-python = ">=3.10"
-dependencies = ["pid-core>=0.1.0"]
+keywords = ["pid", "p&id", "isa-5.1", "isa-5.3", "instrumentation", "control-loops"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering",
+]
+dependencies = ["pidkit-core>=0.1.0"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/anuptiwari2001/Py_pid_lib"
+Repository = "https://github.com/anuptiwari2001/Py_pid_lib"
+Issues = "https://github.com/anuptiwari2001/Py_pid_lib/issues"
 
 [tool.setuptools.packages.find]
 include = ["pid_isa*"]

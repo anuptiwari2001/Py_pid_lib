@@ -15,14 +15,22 @@ their own package; everything converges on one unified model in `pid-core`.
                         InlineComponent, SignalLine) + PIDGraph (networkx DiGraph)
 ```
 
-| Package | Contents |
-|---|---|
-| `pid-core` | `models`, `graph` (PIDGraph), `base_parser` (BasePIDParser), `geometry`, `symbols` (feature extraction), `connectivity`, `loops`, `inputs/` (DXF, SVG, PDF, XML, OCR) |
-| `pid-isa` | `isa_tag_parser`, `isa_bubble_decoder`, `isa_line_decoder`, `isa_failsafe`, `ISAParser` |
-| `pid-pip` | `pip_line_parser`, `pip_symbol_recognizer`, `pip_isa_wrapper` (line weights, off-page connectors, legend), `PIPParser` |
-| `pid-iso` | `iso_10628_parser`, `iso_14617_parser` (registry), `iso_tag_adapter` (IEC 81346, DIN 19227, KKS), `ISOParser` |
+| Package | PyPI Name | Contents |
+|---|---|---|
+| `pid-core` | `pidkit-core` | `models`, `graph` (PIDGraph), `base_parser` (BasePIDParser), `geometry`, `symbols` (feature extraction), `connectivity`, `loops`, `inputs/` (DXF, SVG, PDF, XML, OCR) |
+| `pid-isa` | `pidkit-isa` | `isa_tag_parser`, `isa_bubble_decoder`, `isa_line_decoder`, `isa_failsafe`, `ISAParser` |
+| `pid-pip` | `pidkit-pip` | `pip_line_parser`, `pip_symbol_recognizer`, `pip_isa_wrapper` (line weights, off-page connectors, legend), `PIPParser` |
+| `pid-iso` | `pidkit-iso` | `iso_10628_parser`, `iso_14617_parser` (registry), `iso_tag_adapter` (IEC 81346, DIN 19227, KKS), `ISOParser` |
 
 ## Install & test
+
+From PyPI:
+```bash
+pip install pidkit-pip          # installs pidkit-core and pidkit-isa automatically
+pip install pidkit-iso          # installs pidkit-core automatically
+```
+
+From source (editable):
 ```bash
 pip install -e pid-core -e pid-isa -e pid-pip -e pid-iso
 pip install pytest pymupdf svgpathtools shapely      # optional extras
