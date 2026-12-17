@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pid-core"
+version = "0.1.0"
+description = "Unified object model, connectivity graph and drawing input adapters for P&ID parsing"
+requires-python = ">=3.10"
+dependencies = ["networkx>=3.0", "ezdxf>=1.1"]
+
+[project.optional-dependencies]
+svg = ["svgpathtools", "shapely"]
+pdf = ["pymupdf"]
+ocr = ["pytesseract", "easyocr"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["pid_core*"]

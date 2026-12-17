@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pid-iso"
+version = "0.1.0"
+description = "pid-iso: standard-specific P&ID parsing on top of pid-core"
+requires-python = ">=3.10"
+dependencies = ["pid-core>=0.1.0"]
+
+[tool.setuptools.packages.find]
+include = ["pid_iso*"]
