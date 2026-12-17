@@ -21,17 +21,31 @@ jobs:
 
       - name: Build all packages
         run: |
-          mkdir -p dist-all
           for d in pid-core pid-isa pid-iso pid-pip; do
-            (cd "$d" && python -m build --outdir ../dist-all)
+            (cd "$d" && python -m build)
           done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: dist-all
-          path: dist-all/
+          name: dist-core
+          path: pid-core/dist/
 
-  publish:
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-isa
+          path: pid-isa/dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-iso
+          path: pid-iso/dist/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist-pip
+          path: pid-pip/dist/
+
+  publish-core:
     needs: build
     runs-on: ubuntu-latest
     environment: pypi
@@ -40,10 +54,57 @@ jobs:
     steps:
       - uses: actions/download-artifact@v4
         with:
-          name: dist-all
-          path: dist-all/
-
-      - name: Publish packages to PyPI
-        uses: pypa/gh-action-pypi-publish@release/v1
+          name: dist-core
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
         with:
-          packages-dir: dist-all/
+          packages-dir: dist/
+          skip-existing: true
+
+  publish-isa:
+    needs: publish-core
+    runs-on: ubuntu-latest
+    environment: pypi-isa
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-isa
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+          skip-existing: true
+
+  publish-iso:
+    needs: publish-core
+    runs-on: ubuntu-latest
+    environment: pypi-iso
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-iso
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+          skip-existing: true
+
+  publish-pip:
+    needs: [publish-core, publish-isa]
+    runs-on: ubuntu-latest
+    environment: pypi-pip
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist-pip
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: dist/
+          skip-existing: true
