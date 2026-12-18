@@ -1,5 +1,7 @@
 # P&ID parsing libraries
 
+![pidkit demo](assets/demo.gif)
+
 Four Python libraries (monorepo) for parsing Piping & Instrumentation Diagrams across
 **ISA-5.1/5.3**, **PIP PIC001** and **ISO 10628 / 14617**. Standard-specific rules live in
 their own package; everything converges on one unified model in `pid-core`.
