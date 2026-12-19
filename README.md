@@ -71,3 +71,7 @@ ISOParser(tag_adapter=KKSAdapter()).parse_file("sheet.dxf")
 * SVG: only `translate()` transforms; PDF: vector pages only (raster -> `inputs.ocr` + your own
   symbol detection). Vendor XML (SmartPlant etc.) needs a loader via `register_loader`.
 * Not implemented: raster symbol detection, curved-pipe bulges in DXF polylines, multi-sheet merge.
+
+## License
+
+Copyright © 2026 Anupam Tiwari. Released under the [MIT License](LICENSE).
